@@ -1,0 +1,7 @@
+# Pastas
+__pycache__
+.vscode
+
+# Arquivos
+*.png
+*.csv
