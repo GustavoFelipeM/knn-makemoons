@@ -20,8 +20,8 @@ def dividir_treino_teste(X, y, tamanho_teste=0.15, seed=42):
     print(f"Treino+validacao: {len(X_tr)} | Teste: {len(X_te)}")
     return X_tr, X_te, y_tr, y_te
 
-def avaliar_valores_k(X, y, valores_k, seed=42, caminho_csv="outputs/resultados_knn_moons.csv"):
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=seed)
+def avaliar_valores_k(X, y, valores_k, n_folds=3, seed=42, caminho_csv="outputs/resultados_knn_moons.csv"):
+    cv = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=seed)
     scoring = {"f1": "f1", "precision": "precision", "recall": "recall"}
 
     linhas = []

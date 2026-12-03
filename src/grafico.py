@@ -2,10 +2,10 @@ import matplotlib.pyplot as plt
 from sklearn.inspection import DecisionBoundaryDisplay
 from sklearn.neighbors import KNeighborsClassifier
 
-def plotar_curva_validacao(df, k_over, k_bom, k_under, arquivo_saida="outputs/curva_knn.png"):
+def plotar_curva_validacao(df, k_over, k_bom, k_under, n_folds=3, arquivo_saida="outputs/curva_knn.png"):
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot(df["k"], df["f1_treino"], "o-", label="F1 treino")
-    ax.plot(df["k"], df["f1_val"], "s-", label="F1 validação (5-fold)")
+    ax.plot(df["k"], df["f1_val"], "s-", label=f"F1 validação ({n_folds}-fold)")
     ax.fill_between(
         df["k"],
         df["f1_val"] - df["f1_val_std"],
